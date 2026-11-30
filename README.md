@@ -37,8 +37,29 @@ flowchart TD
 
 - **Automated checks:** I reviewed assistant-generated changes against the acceptance criteria. Tests compared untouched DOCX files byte for byte, checked that targeted edits preserved unrelated parts of the Word file, and exercised undo and stale-preview behavior.
 - **Document renders:** Synthetic files went through real document writers and renderers. I checked the rendered pages and reopened exported files to check layout and content.
-- **Regression review:** I distinguished automated tests with mocked services from live browser checks. In one live pass, a targeted DOCX edit preserved 17 unrelated parts of the Word file, and the DOCX and PDF versions showed matching edited content. Follow-up live checks verified that cancelling a discard prompt kept both the draft and the selected paragraph.
+- **Regression review:** I distinguished automated tests with mocked services from live browser checks. Earlier live checks compared DOCX and PDF exports for matching edited content and verified that cancelling a discard prompt kept the draft and the selected paragraph.
+
+## Live demo
+
+I uploaded a synthetic Word report and changed the Saturday opening time from 9:00 a.m. to 10:00 a.m. After confirming the preview, I downloaded and reopened the DOCX. Only the selected sentence changed, and all 17 unrelated parts of the Word file were byte-identical.
+
+**1. Edit one paragraph in Custom mode.**
+
+![WIPAC Custom mode showing the selected paragraph and the replacement text](https://github.com/user-attachments/assets/87b70881-f601-4c0b-810a-887240968530)
+
+**2. Compare the original and edited text.** Some body text appeared faint in the page render on this sample. The structured comparison below shows the exact wording on both sides.
+
+![WIPAC comparing the original 9:00 a.m. sentence with the edited 10:00 a.m. sentence](https://github.com/user-attachments/assets/6c2764e2-3b21-4784-ac84-e0383208b47e)
+
+**3. Confirm the preview and unlock the DOCX download.**
+
+![WIPAC showing Preview confirmed and an enabled Download DOCX button](https://github.com/user-attachments/assets/f6cb9092-49df-44c2-bcae-ebae5b4357c7)
 
 ## What’s next
 
-Test common editing tasks with more representative documents and use that feedback to improve how WIPAC previews changes and explains unsupported edits.
+Test the editing workflow with more representative documents and improve preview fidelity and explanations for unsupported edits.
+
+I also plan to explore two uses for AI in WIPAC.
+
+- **Improve existing files.** Suggest targeted formatting or structural changes that users can preview and choose to apply.
+- **Develop early ideas.** Help users explore a direction and turn rough notes and reference files into an outline, a draft report, or a presentation.

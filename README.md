@@ -35,9 +35,9 @@ flowchart TD
 
 ## Draft with AI
 
-You paste rough notes, and Gemini turns them into a WIPAC outline. One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after Gemini drafts the outline, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes, and it tells you what it removed. Nothing is saved until you name the outline and click Save. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
+You paste rough notes, and an AI model turns them into a WIPAC outline. The current demo uses Gemini as a stand-in model; the drafting feature does not depend on one provider. One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after the model drafts the outline, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes, and it tells you what it removed. Nothing is saved until you name the outline and click Save. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
 
-**Status:** built and tested against a simulated model. Live testing with Gemini is the next step.
+**Status:** built and tested against a simulated model. Live testing with the demo model is the next step.
 
 ## Design decisions
 

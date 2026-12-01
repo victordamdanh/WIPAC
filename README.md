@@ -4,7 +4,7 @@
 
 *A product case study by Victor Dam.*
 
-WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It is now built around ideas. You save an idea once, and WIPAC turns it into the four things people usually make by hand for a talk or a class: a themed slide deck with speaker notes, a timed speech, a handout PDF and a Word report.
+WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It is now built around ideas. You write an idea once, and WIPAC turns it into the files each purpose needs, whether the idea is for work, school or entertainment. Today that means a themed slide deck with speaker notes, a timed speech, a handout PDF and a Word report.
 
 **My role:** Independent project lead (2026). I defined the requirements and acceptance criteria, built the app with AI coding assistants across Next.js, FastAPI and Supabase, and reviewed every change before accepting it.
 
@@ -12,7 +12,7 @@ WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It
 
 ## The problem
 
-Presenting an idea usually means writing the same content four times: the slides, what you will say, a handout and a written report. The copies drift apart, and every change has to be repeated by hand. The file tools in between, such as converters, PDF editors and compressors, add more steps and more chances to share the wrong version.
+Sharing an idea usually means writing the same content again for every format and audience: a pitch at work, a report for a class, a talk for a club or an event. Each version needs its own slides, script, handout or written report. The copies drift apart, and every change has to be repeated by hand. The file tools in between, such as converters, PDF editors and compressors, add more steps and more chances to share the wrong version.
 
 ## What WIPAC does today
 

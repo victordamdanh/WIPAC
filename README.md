@@ -10,6 +10,16 @@ WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It
 
 *This repository is a case study. The source code and product plan are private.*
 
+## Try the live demo
+
+**[Open the DocFlow demo](https://wipac-demo.vercel.app)**
+
+DocFlow is a public demo of WIPAC's Idea Kit. Pick one of three sample notes, let the AI draft an outline, then name it and get the slides, the speech, the handout and the report. Sign up with an email to keep your ideas.
+
+- **Sample notes only:** the AI drafts from prepared notes, so nothing you type is sent to the AI model. The precision guard still runs and shows what it removed.
+- **Limits:** 3 new ideas per account per week, and a daily cap on AI drafts. The demo runs on free hosting, so the first visit after a quiet period can take up to a minute to wake up. Demo data can be cleared at any time, so please don't enter private information.
+- **Not in the demo:** the file tools (PDF, images, deck restyle) and slide preview pictures. Slides download as PowerPoint files.
+
 ## The problem
 
 Sharing an idea usually means writing the same content again for every format and audience: a pitch at work, a report for a class, a talk for a club or an event. Each version needs its own slides, script, handout or written report. The copies drift apart, and every change has to be repeated by hand. The file tools in between, such as converters, PDF editors and compressors, add more steps and more chances to share the wrong version.
@@ -37,7 +47,7 @@ flowchart TD
 
 You paste rough notes, and an AI model turns them into a WIPAC outline. The current demo uses Gemini as a stand-in model; the drafting feature does not depend on one provider. One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after the model drafts the outline, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes, and it tells you what it removed. Nothing is saved until you name the outline and click Save. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
 
-**Status:** built and tested against a simulated model. Live testing with the demo model is the next step.
+**Status:** live in the public demo with Gemini as the demo model, drafting from sample notes.
 
 ## Design decisions
 
@@ -77,4 +87,4 @@ This demo comes from the file tools layer. I uploaded a synthetic Word report an
 
 ## What's next
 
-Live-test Draft with AI, keep every output in sync when the idea changes, and add support for sources and citations.
+Measure Draft with AI on real use, keep every output in sync when the idea changes, and add support for sources and citations.

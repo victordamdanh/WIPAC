@@ -1,8 +1,10 @@
 # WIPAC
 
-**A document workflow case study by Victor Dam**
+**Write your idea once. Get the slides, the speech, the handout and the report.**
 
-WIPAC is a workspace for making deliberate changes to Word and PDF files. The workflow starts with an existing file and ends with a reviewed, downloadable copy.
+*A product case study by Victor Dam.*
+
+WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It is now built around ideas. You save an idea once, and WIPAC turns it into the four things people usually make by hand for a talk or a class: a themed slide deck with speaker notes, a timed speech, a handout PDF and a Word report.
 
 **My role:** Independent project lead (2026). I defined the requirements and acceptance criteria, built the app with AI coding assistants across Next.js, FastAPI and Supabase, and reviewed every change before accepting it.
 
@@ -10,55 +12,69 @@ WIPAC is a workspace for making deliberate changes to Word and PDF files. The wo
 
 ## The problem
 
-A small document change can turn into a reconstruction job. Formatting one paragraph can affect nearby content, and moving between editing and conversion tools makes it harder to tell which file is current. In a report with tables, links, and headings, even a simple edit can leave users checking the entire document again before sharing it.
+Presenting an idea usually means writing the same content four times: the slides, what you will say, a handout and a written report. The copies drift apart, and every change has to be repeated by hand. The file tools in between, such as converters, PDF editors and compressors, add more steps and more chances to share the wrong version.
 
-## From requirements to a user flow
+## What WIPAC does today
 
-I turned “make this document easier to edit” into requirements I could verify. I mapped two Word paths: **Quick** for keeping the original or choosing a prepared suggestion, and **Custom** for choosing what to change and where. Both paths lead to a preview and explicit confirmation. I also defined what should happen when a user changes their mind or when the app cannot safely identify the selected content.
+| Layer | What is built |
+| --- | --- |
+| **Idea Kit** (core) | Saved ideas with version history and protection against two browser tabs overwriting each other. One idea produces four outputs: themed slides with speaker notes, a timed speech with printable speech cards, a handout PDF and a Word report. Outputs are stored with the idea, and users can edit the report and the slides. |
+| **File tools** (base layer) | PDF form filling, secure redaction, e-signatures, compression, and images to PDF and back. An image library that removes hidden data such as GPS location. Restyling of uploaded slide decks with WIPAC themes and rendered previews. |
+| **Home flow** | One upload box. WIPAC offers only the actions that fit the file, suggests next steps, and checks a PDF for email addresses and phone numbers before you share it. |
 
 ```mermaid
 flowchart TD
-    A["Upload a document"] --> B["Keep original or choose an edit"]
-    B --> C["Review the prepared preview"]
-    C --> D{"Confirm this version?"}
-    D -->|Confirm| E["Download the file"]
-    D -->|Revise| B
+    A["Write or paste an idea"] --> B["Optional: Draft with AI"]
+    B --> C["Precision guard removes invented details"]
+    A --> D["Save the idea"]
+    C --> D
+    D --> E["Generate slides, speech, handout and report"]
+    E --> F["Review and edit"]
+    F --> G["Download or share"]
 ```
 
-| Requirement | Acceptance criterion |
-| --- | --- |
-| Keep the original | Downloading a DOCX with no requested edit or template yields the exact uploaded bytes. |
-| Edit only what the user selects | A one-paragraph text edit changes that paragraph. Other text and unrelated parts of the Word file stay intact. |
-| Confirm the current result | Changing the file or edit after review clears confirmation. The updated version must be reviewed before download. |
+## Draft with AI
 
-## Three design decisions
+You paste rough notes, and Gemini turns them into a WIPAC outline. One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after Gemini drafts the outline, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes, and it tells you what it removed. Nothing is saved until you name the outline and click Save. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
 
-1. **Preserve the original file bytes.** A Word file can look the same after export while its internal contents have changed. In the keep-original path, I made byte equality the acceptance test.
-2. **Keep edits narrow.** A request to change one paragraph should have a predictable scope. When the app cannot reliably identify a target, it explains the limit so the user can choose what to do next.
-3. **Confirm after preview.** Document changes can affect pagination and layout. A rendered preview lets users see the result, and explicit confirmation makes sure the approved result is still current.
+**Status:** built and tested against a simulated model. Live testing with Gemini is the next step.
+
+## Design decisions
+
+1. **One source of truth.** Every output is generated from the saved idea, so the slides, speech, handout and report start from the same content.
+2. **AI may reword, not invent.** The precision guard keeps only facts that appear in the user's own notes, and it shows what was removed.
+3. **Nothing changes without review.** AI drafts are not saved until the user names and saves them. In the file tools, a rendered preview and an explicit confirmation come before every download.
+4. **Protect what users share.** WIPAC removes hidden image data, uses secure redaction for PDFs, and flags contact details before a file is shared.
 
 ## How I checked AI-written code
 
-- **Automated checks:** I reviewed assistant-generated changes against the acceptance criteria. Tests compared untouched DOCX files byte for byte, checked that targeted edits preserved unrelated parts of the Word file, and exercised undo and stale-preview behavior.
+- **Acceptance criteria first:** I wrote what each feature must do before asking an assistant to build it, then reviewed each change against those criteria.
+- **Automated checks:** Tests cover version conflicts, output generation, the precision guard and file handling. For example, untouched Word files are compared byte for byte.
 - **Document renders:** Synthetic files went through real document writers and renderers. I checked the rendered pages and reopened exported files to check layout and content.
-- **Regression review:** I kept results from tests with mocked services separate from live browser checks. Live checks confirmed that DOCX and PDF exports contained the same edited content and that cancelling a discard prompt kept the user's draft.
+- **Live review:** I kept results from tests with mocked services separate from live browser checks, and I only treat a feature as done after a live check.
 
-## Live demo
+## Example: verifying a precise edit
 
-I uploaded a synthetic Word report and changed the Saturday opening time from 9:00 a.m. to 10:00 a.m. After confirming the preview, I downloaded and reopened the DOCX. Only the selected sentence changed, and all 17 unrelated parts of the Word file were byte-identical.
+This demo comes from the file tools layer. I uploaded a synthetic Word report and changed the Saturday opening time from 9:00 a.m. to 10:00 a.m. After confirming the preview, I downloaded and reopened the DOCX. Only the selected sentence changed, and all 17 unrelated parts of the Word file were byte-identical.
 
-**1. Edit one paragraph in Custom mode.**
+| Requirement | Acceptance criterion |
+| --- | --- |
+| Keep the original | Downloading a DOCX with no requested edit yields the exact uploaded bytes. |
+| Edit only what the user selects | A one-paragraph text edit changes that paragraph. Other text and unrelated parts of the Word file stay intact. |
+| Confirm the current result | Changing the file or edit after review clears confirmation. The updated version must be reviewed before download. |
+
+**1. Edit one paragraph.**
 
 ![WIPAC Custom mode showing the selected paragraph and the replacement text](https://github.com/user-attachments/assets/87b70881-f601-4c0b-810a-887240968530)
 
-**2. Compare the original and edited text.** The side-by-side comparison shows the exact wording before and after the edit.
+**2. Compare the original and edited text.**
 
 ![WIPAC comparing the original 9:00 a.m. sentence with the edited 10:00 a.m. sentence](https://github.com/user-attachments/assets/6c2764e2-3b21-4784-ac84-e0383208b47e)
 
-**3. Confirm the preview and unlock the DOCX download.**
+**3. Confirm the preview and unlock the download.**
 
 ![WIPAC showing Preview confirmed and an enabled Download DOCX button](https://github.com/user-attachments/assets/f6cb9092-49df-44c2-bcae-ebae5b4357c7)
 
-## What’s next
+## What's next
 
-Test the workflow with more representative documents, improve preview fidelity, and explain unsupported edits more clearly.
+Live-test Draft with AI, keep every output in sync when the idea changes, and add support for sources and citations.

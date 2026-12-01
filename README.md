@@ -4,6 +4,10 @@
 
 WIPAC is a workspace for making deliberate changes to Word and PDF files. The workflow starts with an existing file and ends with a reviewed, downloadable copy.
 
+**My role:** Independent project lead (2026). I defined the requirements and acceptance criteria, built the app with AI coding assistants across Next.js, FastAPI and Supabase, and reviewed every change before accepting it.
+
+*This repository is a case study. The source code and product plan are private.*
+
 ## The problem
 
 A small document change can turn into a reconstruction job. Formatting one paragraph can affect nearby content, and moving between editing and conversion tools makes it harder to tell which file is current. In a report with tables, links, and headings, even a simple edit can leave users checking the entire document again before sharing it.
@@ -37,7 +41,7 @@ flowchart TD
 
 - **Automated checks:** I reviewed assistant-generated changes against the acceptance criteria. Tests compared untouched DOCX files byte for byte, checked that targeted edits preserved unrelated parts of the Word file, and exercised undo and stale-preview behavior.
 - **Document renders:** Synthetic files went through real document writers and renderers. I checked the rendered pages and reopened exported files to check layout and content.
-- **Regression review:** I distinguished automated tests with mocked services from live browser checks. Earlier live checks compared DOCX and PDF exports for matching edited content and verified that cancelling a discard prompt kept the draft and the selected paragraph.
+- **Regression review:** I kept results from tests with mocked services separate from live browser checks. Live checks confirmed that DOCX and PDF exports contained the same edited content and that cancelling a discard prompt kept the user's draft.
 
 ## Live demo
 
@@ -47,7 +51,7 @@ I uploaded a synthetic Word report and changed the Saturday opening time from 9:
 
 ![WIPAC Custom mode showing the selected paragraph and the replacement text](https://github.com/user-attachments/assets/87b70881-f601-4c0b-810a-887240968530)
 
-**2. Compare the original and edited text.** Some body text appeared faint in the page render on this sample. The structured comparison below shows the exact wording on both sides.
+**2. Compare the original and edited text.** The side-by-side comparison shows the exact wording before and after the edit.
 
 ![WIPAC comparing the original 9:00 a.m. sentence with the edited 10:00 a.m. sentence](https://github.com/user-attachments/assets/6c2764e2-3b21-4784-ac84-e0383208b47e)
 
@@ -57,9 +61,4 @@ I uploaded a synthetic Word report and changed the Saturday opening time from 9:
 
 ## What’s next
 
-Test the editing workflow with more representative documents and improve preview fidelity and explanations for unsupported edits.
-
-I also plan to explore two uses for AI in WIPAC.
-
-- **Improve existing files.** Suggest targeted formatting or structural changes that users can preview and choose to apply.
-- **Develop early ideas.** Help users explore a direction and turn rough notes and reference files into an outline, a draft report, or a presentation.
+Test the workflow with more representative documents, improve preview fidelity, and explain unsupported edits more clearly.

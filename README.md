@@ -4,7 +4,7 @@
 
 *A product case study by Victor Dam.*
 
-WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It is now built around ideas. You write an idea once, and WIPAC turns it into the files each purpose needs, whether the idea is for work, school or entertainment. Today that means a themed slide deck with speaker notes, a timed speech, a handout PDF and a Word report.
+WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It is now built around ideas. You say or write an idea once, an AI asks a few questions to fill the gaps, and WIPAC turns it into the files each purpose needs, whether the idea is for work, school or entertainment. Today that means a themed slide deck with speaker notes, a timed speech, a handout PDF and a Word report.
 
 **My role:** Independent project lead (2026). I defined the requirements and acceptance criteria, built the app with AI coding assistants across Next.js, FastAPI and Supabase, and reviewed every change before accepting it.
 
@@ -14,11 +14,17 @@ WIPAC started as a tool for everyday file work: PDFs, images and slide decks. It
 
 **[Open the DocFlow demo](https://wipac-demo.vercel.app)**
 
-DocFlow is a public demo of WIPAC's Idea Kit. Pick one of three sample notes, let the AI draft an outline, then name it and get the slides, the speech, the handout and the report. Sign up with an email to keep your ideas.
+DocFlow is a public demo of WIPAC's Idea Kit. Sign up with an email, take the short welcome tour, then:
 
-- **Sample notes only:** the AI drafts from prepared notes, so nothing you type is sent to the AI model. The precision guard still runs and shows what it removed.
-- **Limits:** 3 new ideas per account per week, and a daily cap on AI drafts. The demo runs on free hosting, so the first visit after a quiet period can take up to a minute to wake up. Demo data can be cleared at any time, so please don't enter private information.
-- **Not in the demo:** the file tools (PDF, images, deck restyle) and slide preview pictures. Slides download as PowerPoint files.
+1. **Say or type your idea.** Press *Speak your idea* and talk (Chrome, Edge or Safari). When you pause, the AI may ask about anything unclear, out loud, and you just answer. Say "delete that" to take something back, and "that's all" when you're done.
+2. **Answer a few questions.** What it's for (a document, a presentation, a video script or a summary), who it's for, what to cover and how to end. Tap a suggested answer or say your own.
+3. **Get the full outline.** Introduction, body and conclusion, a title, and a slide design picked for the content. Ask for a chart and say the numbers, and you get a real chart.
+4. **Ask for changes.** Say or type "add a section about the risks", and the AI rewrites the outline. Undo is one click.
+5. **Save.** The file for your purpose downloads on its own: a PowerPoint for a presentation, a Word report for a document, speech cards for a video script, or a handout for a summary. All four outputs stay available.
+
+- **Your notes go to the AI model.** Typed or spoken notes are sent to the demo's AI model (Gemini), so please don't enter private information. Three sample ideas are there as quick starts.
+- **Limits:** 20 new ideas per account per week, and a daily cap on AI drafts. The demo runs on free hosting, so the first visit after a quiet period can take up to a minute to wake up. Demo data can be cleared at any time.
+- **Not in the demo:** the file tools (PDF, images, deck restyle), slide preview pictures and images in drafts. Slides download as PowerPoint files.
 
 ## The problem
 
@@ -34,26 +40,33 @@ Sharing an idea usually means writing the same content again for every format an
 
 ```mermaid
 flowchart TD
-    A["Write or paste an idea"] --> B["Optional: Draft with AI"]
-    B --> C["Precision guard removes invented details"]
-    A --> D["Save the idea"]
-    C --> D
-    D --> E["Generate slides, speech, handout and report"]
-    E --> F["Review and edit"]
-    F --> G["Download or share"]
+    A["Say or write an idea"] --> B["AI asks about unclear parts"]
+    B --> C["AI questions: purpose, audience, focus, ending"]
+    C --> D["Full outline: intro, body, conclusion"]
+    D --> E["Precision guard removes invented details"]
+    E --> F["Ask for changes, review and edit"]
+    A --> G["Or write the outline yourself"]
+    F --> H["Save the idea"]
+    G --> H
+    H --> I["Slides, speech, handout and report"]
+    I --> J["Download or share"]
 ```
 
 ## Draft with AI
 
-You paste rough notes, and an AI model turns them into a WIPAC outline. The current demo uses Gemini as a stand-in model; the drafting feature does not depend on one provider. One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after the model drafts the outline, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes, and it tells you what it removed. Nothing is saved until you name the outline and click Save. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
+You say or paste rough notes, and an AI model turns them into a WIPAC outline through a short conversation. While you speak, it asks about anything it didn't catch. Then it asks what the work is for, who it's for, what to cover and how to end, with suggested answers. The outline it writes always has an introduction, a body and a conclusion. It also gets a title and a slide design suited to the content, plus real charts when you give the numbers. You can ask for changes by voice or text, and saving downloads the right file for the purpose.
 
-**Status:** live in the public demo with Gemini as the demo model, drafting from sample notes.
+One outline feeds four outputs, so a single made-up fact would spread to all of them. To prevent that, I designed a **precision guard**: after every draft or change, WIPAC removes any numbers, names, quotes, links or citations that are not in your notes or answers, and it tells you what it removed. A chart is kept only if every value came from you.
+
+The demo uses Gemini as a stand-in model (Flash-Lite, with backups if it is busy); the drafting feature does not depend on one provider. Switching from Gemini Flash to Flash-Lite with minimal "thinking" cut a draft from about 10 seconds to 1–2.5 seconds on the live server. An evaluation log records counts and timings, never the notes themselves, so the feature can be measured without storing what users write.
+
+**Status:** live in the public demo, with voice input, AI questions, change requests and automatic export.
 
 ## Design decisions
 
 1. **One source of truth.** Every output is generated from the saved idea, so the slides, speech, handout and report start from the same content.
-2. **AI may reword, not invent.** The precision guard keeps only facts that appear in the user's own notes, and it shows what was removed.
-3. **Nothing changes without review.** AI drafts are not saved until the user names and saves them. In the file tools, a rendered preview and an explicit confirmation come before every download.
+2. **AI may reword, not invent.** The precision guard keeps only facts that appear in the user's own notes and answers, and it shows what was removed.
+3. **Nothing changes without review.** AI drafts are not saved until the user saves them, and every AI change can be undone. In the file tools, a rendered preview and an explicit confirmation come before every download.
 4. **Protect what users share.** WIPAC removes hidden image data, uses secure redaction for PDFs, and flags contact details before a file is shared.
 
 ## How I checked AI-written code
@@ -87,4 +100,4 @@ This demo comes from the file tools layer. I uploaded a synthetic Word report an
 
 ## What's next
 
-Measure Draft with AI on real use, keep every output in sync when the idea changes, and add support for sources and citations.
+Measure Draft with AI on real use, add images to AI drafts, keep every output in sync when the idea changes, and add support for sources and citations.
